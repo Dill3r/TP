@@ -2,6 +2,7 @@
 #define QUEUE_H
 
 #include <cstddef>
+#include <string>
 
 class Queue {
 private:
@@ -31,6 +32,8 @@ public:
     bool dequeue(double& value);       // извлечь элемент (false, если очередь пуста)
     bool isEmpty() const;
     void print() const;                // вывод очереди на экран
+    bool saveToFile(const std::string& filename) const;  // сохранение в txt
+    bool loadFromFile(const std::string& filename);      // загрузка из txt
 
 protected:
     std::size_t getSize() const;

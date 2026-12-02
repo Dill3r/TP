@@ -1,4 +1,5 @@
 #include "Queue.h"
+#include <fstream>
 #include <iostream>
 #include <utility>
 
@@ -95,6 +96,32 @@ void Queue::print() const {
     for (std::size_t i = 0; i < count; ++i)
         std::cout << getValueAt(i) << ' ';
     std::cout << '\n';
+}
+
+bool Queue::saveToFile(const std::string& filename) const {
+    std::ofstream out(filename);
+    if (!out)
+        return false;
+    for (std::size_t i = 0; i < count; ++i)
+        out << getValueAt(i) << '\n';   // по одному элементу в строке, от головы к хвосту
+    return out.good();
+}
+
+bool Queue::loadFromFile(const std::string& filename) {
+    std::ifstream in(filename);
+    if (!in)
+        return false;                    // файл не открылся (нет файла / нет прав)
+
+    Queue tmp;                           // читаем во временную очередь
+    double v;
+    while (in >> v)
+        tmp.enqueue(v);
+
+    if (!in.eof())
+        return false;                    // чтение остановилось не на конце файла: в файле не число
+
+    *this = std::move(tmp);              // всё прочитано успешно: заменяем текущую очередь
+    return true;
 }
 
 std::size_t Queue::getSize() const { return count; }

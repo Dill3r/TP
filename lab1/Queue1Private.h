@@ -11,6 +11,8 @@ public:
     using Queue::dequeue;
     using Queue::isEmpty;
     using Queue::print;
+    using Queue::saveToFile;
+    using Queue::loadFromFile;
 
     double averageOdd(bool& ok) const;   // нахождение
     void showAverageOdd() const;         // отображение

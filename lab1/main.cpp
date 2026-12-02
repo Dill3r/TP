@@ -1,5 +1,6 @@
 #include <iostream>
 #include <limits>
+#include <string>
 #include "Queue1Public.h"
 #include "Queue1Protected.h"
 #include "Queue1Private.h"
@@ -29,20 +30,49 @@ static bool readInt(const char* prompt, int& value) {
 }
 
 template <class T>
+void saveQueue(const T& q) {
+    string name;
+    cout << "Имя файла для сохранения (например queue.txt): ";
+    cin >> name;
+    if (q.saveToFile(name))
+        cout << "Очередь сохранена в файл " << name << '\n';
+    else
+        cout << "Не удалось записать файл\n";
+}
+
+template <class T>
+void loadQueue(T& q) {
+    string name;
+    cout << "Имя файла для загрузки (например queue.txt): ";
+    cin >> name;
+    if (q.loadFromFile(name)) {
+        cout << "Очередь загружена из файла " << name << ". ";
+        q.print();
+    } else {
+        cout << "Не удалось прочитать файл (нет файла или в нём не числа). "
+                "Очередь не изменена\n";
+    }
+}
+
+template <class T>
 void runMenu() {
     T a, b;   // a - основная очередь, b - вторая (копия / для слияния)
     int choice;
 
     while (true) {
-        cout << "\n1 - Добавить элемент в очередь\n"
-                "2 - Извлечь элемент из очереди\n"
-                "3 - Вывести очередь на экран\n"
-                "4 - Среднее арифметическое элементов с нечётными номерами\n"
-                "5 - Создать копию очереди (копия сохраняется во вторую очередь)\n"
-                "6 - Слить первую и вторую очереди\n"
-                "7 - Добавить элемент во вторую очередь\n"
-                "8 - Вывести вторую очередь\n"
-                "0 - Выход\n";
+        cout << "\n1  - Добавить элемент в очередь\n"
+                "2  - Извлечь элемент из очереди\n"
+                "3  - Вывести очередь на экран\n"
+                "4  - Среднее арифметическое элементов с нечётными номерами\n"
+                "5  - Создать копию очереди (копия сохраняется во вторую очередь)\n"
+                "6  - Слить первую и вторую очереди\n"
+                "7  - Добавить элемент во вторую очередь\n"
+                "8  - Вывести вторую очередь\n"
+                "9  - Сохранить первую очередь в txt-файл\n"
+                "10 - Сохранить вторую очередь в txt-файл\n"
+                "11 - Загрузить первую очередь из txt-файла\n"
+                "12 - Загрузить вторую очередь из txt-файла\n"
+                "0  - Выход\n";
         if (!readInt("Ваш выбор: ", choice)) return;
 
         switch (choice) {
@@ -83,6 +113,18 @@ void runMenu() {
         }
         case 8:
             b.print();
+            break;
+        case 9:
+            saveQueue(a);
+            break;
+        case 10:
+            saveQueue(b);
+            break;
+        case 11:
+            loadQueue(a);
+            break;
+        case 12:
+            loadQueue(b);
             break;
         case 0:
             return;
